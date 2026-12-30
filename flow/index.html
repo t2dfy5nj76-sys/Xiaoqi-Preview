@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小栖学习空间 · 滨河公寓实机回看</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:clamp(16px,4vw,60px);max-width:1280px;background:#fcf8f0;color:#322d28;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}header,nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}header{border-bottom:1px solid #ded1bd;padding-bottom:16px}header strong{color:#605182;letter-spacing:2px}h1{font:600 clamp(28px,4vw,48px)/1.3 Georgia,"SimSun",serif;margin:32px 0 10px}p{margin:0 0 20px;color:#675f55}video{width:100%;aspect-ratio:16/9;border-radius:16px;background:#2c211f;display:block}a{color:#5e497e;text-underline-offset:4px}button,select{border:1px solid #d2c4b2;border-radius:18px;font:inherit;color:#41324d;background:#fffaf4;padding:5px 14px;cursor:pointer}button:hover{background:#ede3fa}nav{justify-content:start;margin:14px 0 32px}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}section a{display:block;text-decoration:none}img{width:100%;border-radius:10px;border:1px solid #ded1bd}h2{margin:36px 0 12px}footer{margin-top:36px;padding-top:18px;border-top:1px solid #ded1bd}
+</style>
+<header><strong>小栖学习空间　/　滨河都市公寓</strong><a href="live/tour.mp4">查看原片 ↗</a></header>
+<h1>从书桌到沙发，再回到第 2 题</h1>
+<p>第六阶段实机回看 · Chrome 1366 × 768 · 无声录屏。临时账号已登录，使用仓库样题，播放过程中不会连接学习服务。</p>
+<video controls playsinline preload="metadata" poster="live/type.jpg" src="live/tour.mp4"></video>
+<nav aria-label="片段"></nav>
+<section id="flow"></section>
+<h2>其他题型与边界情况</h2><section id="extra"></section>
+<footer><a href="../index.html">回到作品首页</a> · <a href="../room.html">体验 3D 房间</a></footer><script>
+const v=document.querySelector('video'),nav=document.querySelector('nav');
+for(const [time,label] of [[0,'进入房间'],[9,'打字'],[14,'打开学习台'],[18,'手写批注'],[20,'休息'],[27,'继续学习'],[32,'交卷']]){
+ const button=document.createElement('button');button.textContent=label;button.onclick=()=>{v.currentTime=time;v.play()};nav.append(button)
+}
+const speed=document.createElement('select');speed.ariaLabel='播放速度';
+for(const rate of [1,.5,.25,1.5])speed.add(new Option(rate+' ×',rate));
+speed.onchange=()=>v.playbackRate=Number(speed.value);nav.append(speed);
+function gallery(id,items){
+ for(const [file,title] of Object.entries(items)){
+  const a=document.createElement('a'),img=new Image();img.alt=title;a.href=img.src=file+'.jpg';a.append(img,title);document.getElementById(id).append(a);
+ }
+}
+gallery('flow',{'live/desk':'01　桌前侧脸','live/app':'02　屏幕启动窗口','live/lobby':'03　刷题练习','live/answer':'04　第 2 题与手写线','live/pet':'05　沙发抚摸','live/resume':'06　恢复作答','live/result':'07　结果与用时','live/return':'08　回到桌前','live/finish':'09　专注记录'});
+gallery('extra',{cloze:'选词填空 · 重试后的手写线',reading_long:'长篇阅读 · 段落匹配',retry:'断网 · 先重试再离开',exam:'自测和番茄钟',timeout:'服务端超时结果','regression/short-stretch':'短休 · 留在椅子上'});
+</script>
+</html>

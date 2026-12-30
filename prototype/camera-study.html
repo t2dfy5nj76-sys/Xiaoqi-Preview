@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小栖的房间 · 镜头草图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:#171617;color:#f6efe4;display:grid;place-items:center;font:14px "Microsoft YaHei",sans-serif}main{width:min(96vw,calc((100dvh - 155px)*16/9),1600px)}header,footer,nav{display:flex;align-items:center;gap:15px}header{height:62px}header b{font-size:18px}small{color:#bcb4ab}header small:last-of-type{margin-left:auto}i{color:#ffd49b;font-style:normal}
+#frame{width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:15px;position:relative;background:#29272b;user-select:none}#stage,#room,#display,img{width:1200px;height:675px;position:absolute;left:0;top:0}#stage,#display{transform-origin:0 0}#room{cursor:grab;touch-action:none;overflow:hidden}#room:active{cursor:grabbing}img{object-fit:cover;pointer-events:none}
+button{background:#323031;color:inherit;font:inherit;border:1px solid #ffffff14;padding:11px 19px;border-radius:30px;cursor:pointer;white-space:nowrap}button:hover{filter:brightness(1.18)}button[aria-pressed=true]{background:#473b31;color:#ffdbac;border-color:#8f7657}button:focus-visible{outline:3px solid #7bc8fd}#reset{font-size:13px;padding:6px 13px}footer{height:83px;justify-content:space-between}nav{flex:1;max-width:650px}input{flex:1;min-width:20px;accent-color:#ebbd88;cursor:ew-resize}#go{color:#35271b;background:#f6ce9d;font-weight:bold}#display{transform:matrix3d(0.395602117,0.030769613,0,0.000192361,0.031258587,0.371740895,0,0.000052163,0,0,1,0,108.84,83.295,0,1);transition:transform .72s cubic-bezier(.45,0,.16,1),opacity .22s;opacity:0;pointer-events:none;overflow:hidden;background:#faf6eb;color:#323431}#room.desk #display{opacity:1;pointer-events:auto}#room.read #display{transform:none}
+#home{border:0;border-radius:0;width:100%;height:100%;text-align:left;padding:85px;background:radial-gradient(ellipse at 93% 20%,#4d777b,transparent 62%),#162c39;color:#fff3dd;font-size:45px;line-height:1.5;letter-spacing:2px}#home strong{font-size:104px;display:block;margin:29px 0}#home span{color:#ffdc9e}article{position:absolute;inset:0;background:#f8f5eb;opacity:0;transition:opacity .2s;pointer-events:none;visibility:hidden;padding:38px 55px;cursor:default}
+.read article{visibility:visible;opacity:1;pointer-events:auto;transition-delay:.32s}.read #home{visibility:hidden}article div{display:flex;align-items:center;gap:20px;font-size:20px;color:#206e65;border-bottom:1px solid #dcd6c9;padding-bottom:24px}article div button{margin-left:auto}article section{display:grid;grid-template-columns:1fr 1fr;gap:65px;margin-top:45px;font:25px/1.55 Georgia,serif}article button{background:#fffdf8;border:1px solid #d7d2c6}section button{display:block;width:100%;text-align:left;margin-top:15px;border-radius:12px;font-size:22px}section button[aria-pressed=true]{background:#d6ebe4;color:#155b53;border-color:#2c8c78}h2{font-size:36px;margin:0 0 25px}aside{position:absolute;bottom:30px;font-size:16px;color:#716e63}
+@media(max-width:760px),(max-aspect-ratio:1/1){main{width:97vw}footer{height:auto;flex-wrap:wrap;padding-top:15px;justify-content:center}nav{flex-basis:100%}header small:last-of-type{display:none}#reset{margin-left:auto}#frame{border-radius:8px}}
+@media(prefers-reduced-motion:reduce){#display,article{transition:none}}
+</style>
+<body><main><header><b><i>☾</i>　小栖的房间</b><small>镜头草图</small><small>拖动画面取景　·　滚轮缩放　·　双击复位</small><button id="reset">↺　复位</button></header>
+<div id="frame"><div id="stage"><div id="room"><img id="scene" alt="从窗边沙发到电竞椅左侧的镜头预览"><div id="display">
+<button id="home" data-choice="点击房间显示器">CET-4　 /　阅读理解<strong>仔细阅读</strong><span id="enter">开始练习　→</span></button>
+<article><div><b>CET-4　 /　仔细阅读</b>　 46 / 50 <button id="back" data-choice="退出全屏">返回桌前　↙</button></div>
+<section><div style="display:block;color:inherit;font:inherit;border:0"><h2>A Place to Read</h2>When a library in a small town extended its opening hours, the staff expected more visitors in the evening. To their surprise, the busiest time was the first hour of the day.<p>Many readers said that a quiet hour before work helped them concentrate on difficult books.</p></div>
+<span><b>46. What surprised the library staff?</b><button>A　The demand for new books.</button><button>B　The number of early visitors.</button><button>C　The lack of quiet spaces.</button><button>D　The length of the working day.</button></span></section>
+<aside id="tip">示例题　·　试着选一项，去沙发休息，再回来继续。</aside></article></div></div></div></div>
+<footer><nav><button id="sofa" data-choice="沙发">沙发休息</button><input id="rail" type="range" min="0" max="48" value="0" aria-label="拖动镜头"><button id="desk" data-choice="电竞椅左侧">电竞椅</button></nav><button id="go" data-choice="四级练习">开始学英语　↗</button></footer></main>
+<script>
+const $=s=>document.querySelector('#'+s),room=$('room'),rail=$('rail'),go=$('go'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+new ResizeObserver(()=> $('stage').style.transform='scale('+$('frame').clientWidth/1200+')').observe($('frame'))
+const frames=Array.from({length:49},(_,i)=>{let img=new Image; img.src='./'+(i===0?'sofa':i===48?'desk':'p'+i)+'.jpg';return img})
+let idx=0,token=0,z=1.11,x=0,y=0,drag,read=false,answer=false
+const clamp=(v,l,h)=>Math.min(h,Math.max(l,v))
+function pan(){x=clamp(x,-600*(z-1),600*(z-1));y=clamp(y,-337*(z-1),337*(z-1));room.style.transform='translate('+x+'px,'+y+'px) scale('+z+')'}
+function reset(){z=read?1:1.11;x=y=0;pan()}
+function show(i){idx=+i;rail.value=i;$('scene').src=frames[i].src;room.classList.toggle('desk',idx===48);room.classList.toggle('read',read);$('home').disabled=idx!==48||read
+for(let [id,n] of [['sofa',0],['desk',48]])$(id).setAttribute('aria-pressed',idx===n&&!read)
+go.textContent=read?'去沙发休息　←':answer?'继续做题　↗':idx===48?'打开四级练习　↗':'开始学英语　↗';$('reset').disabled=read}
+function move(to,open=false){const id=++token,from=idx,t=performance.now(),dur=reduced?0:Math.abs(from-to)*42
+const wait=read&&!reduced?710:0;read=false;show(idx);drag=null
+function step(now){if(id!==token)return;let u=dur?clamp((now-t-wait)/dur,0,1):1;if(now<t+wait)return requestAnimationFrame(step)
+if(dur)reset();show(Math.round(from+(to-from)*u))
+if(u<1)requestAnimationFrame(step);else if(open)setTimeout(()=>{if(token===id){read=true;room.style.transition='transform .55s';reset();show(48)}},from===48?10:490)
+else {room.style.transition='transform .3s';reset()}}
+requestAnimationFrame(step)}
+$('sofa').onclick=()=>move(0);$('desk').onclick=()=>move(48);go.onclick=()=>read?move(0):move(48,true)
+$('home').onclick=()=>move(48,true);$('back').onclick=()=>move(48)
+rail.oninput=()=>{token++;read=false;reset();show(rail.value)}
+$('reset').onclick=()=>{room.style.transition='transform .25s';reset()}
+room.ondblclick=e=>{if(!read&&!e.target.closest('button'))$('reset').click()}
+room.onpointerdown=e=>{if(read||e.target.closest('button'))return;token++;room.style.transition='none';room.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,x,y]}
+room.onpointermove=e=>{if(!drag)return;let k=1200/$('frame').clientWidth;x=drag[2]+(e.clientX-drag[0])*k;y=drag[3]+(e.clientY-drag[1])*k;pan()}
+room.onlostpointercapture=()=>drag=null
+room.onwheel=e=>{if(read)return;e.preventDefault();room.style.transition='none';let f=$('frame').getBoundingClientRect(),k=1200/f.width,a=(e.clientX-f.left)*k-600,b=(e.clientY-f.top)*k-337.5,z2=clamp(z*Math.exp(-e.deltaY*.0012),1,2.35);x=a-(a-x)*z2/z;y=b-(b-y)*z2/z;z=z2;pan()}
+document.querySelectorAll('section button').forEach(el=>el.onclick=()=>{answer=true;document.querySelectorAll('section button').forEach(a=>a.setAttribute('aria-pressed',a===el));$('tip').textContent='已选 '+el.textContent[0]+'　·　示例选择仅在本页保留';$('enter').textContent='继续练习　→'})
+onkeydown=e=>{if(e.key==='Escape'&&read)move(48)}
+reset();show(0)
+</script></body></html>
