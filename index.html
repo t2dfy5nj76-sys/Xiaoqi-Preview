@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>小栖学习空间 · 从客厅到四级学习台</title>
+<meta name="description" content="在实时 3D 公寓里完成一次英语四级练习，体验休息续答与交卷复盘。查看从 Blender 建模到 Three.js 交互的制作过程。">
+<style>
+*{box-sizing:border-box}html{background:#faf7f0;color:#302923;scroll-behavior:smooth}body{margin:0;font:16px/1.75 system-ui,"Microsoft Yahei",sans-serif}main,nav,footer{width:min(1190px,90%);margin:auto}nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}nav{padding:23px 0}nav b{font-size:19px;letter-spacing:.04em}nav b:before{content:"";display:inline-block;background:#c3542b;border-radius:50% 50% 45% 45%;width:15px;height:14px;box-shadow:-5px -5px 0 -3px #c3542b,5px -5px 0 -3px #c3542b;margin-right:12px}a{color:inherit;text-decoration:none}nav a,footer{font-size:14px}a:hover{color:#b34b24}header{display:grid;grid-template-columns:40% 60%;align-items:center;padding:30px 0 60px}header section{padding-right:25px}small{color:#aa4c28;letter-spacing:.12em;font-weight:650}h1,h2{line-height:1.25;font-weight:650;letter-spacing:-.035em;margin:.38em 0}h1{font-size:clamp(38px,4.4vw,68px)}h2{font-size:clamp(28px,3vw,43px)}p{color:#685d51;margin:13px 0 21px;max-width:760px}img,video{display:block;width:100%;border-radius:15px;background:#e6ded2}header img{height:clamp(360px,38vw,500px);object-fit:cover;object-position:54% center;border-radius:25px}button,.btn{display:inline-block;cursor:pointer;color:#623925;font:600 15px system-ui;line-height:1.6;border-radius:28px;background:#efe5d5;padding:11px 19px;border:0;margin:4px 4px 4px 0}button:hover,.btn:hover{background:#e6d1b3;color:#3b2618}.primary,.primary:hover{background:#ab4722;color:white}aside{color:#796c5d;font-size:13px;margin-top:13px}article{padding:50px 0;border-top:1px solid #ddd3c6}figure{margin:0}figcaption{font-size:14px;color:#665c50;margin:10px 0 15px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 22px;margin-top:24px}.grid img,.grid video{aspect-ratio:16/9;object-fit:contain;background:#28241f}.split{display:grid;grid-template-columns:1.85fr 1fr;gap:26px;align-items:center}.steps button{font-weight:500;background:none;border-bottom:1px solid #ddd3c6;border-radius:0;text-align:left;display:block;width:100%;padding:11px 0;margin:0}.steps button:hover{color:#a2431e;background:#f3e9de}.steps button span{color:#a2431e;margin-right:14px;font:14px monospace}footer{border-top:1px solid #ddd3c6;padding:30px 0 50px}.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}figure a img{cursor:zoom-in}.text{color:#a14320;text-decoration:underline;text-underline-offset:5px}dialog{background:#191715;border:0;padding:10px;border-radius:16px;max-width:96vw}dialog img{max-height:83vh;object-fit:contain;background:#191715}dialog::backdrop{background:#130f0ce8}dialog button{float:right;padding:4px 14px} @media(max-width:850px){header,.split{grid-template-columns:1fr;gap:20px}header{padding:14px 0 30px}header img{height:auto}header section{padding:0}nav{gap:9px}.row{gap:12px}article{padding:32px 0}.steps button{width:auto;display:inline-block;padding:6px 8px;font-size:13px}.steps button span{margin-right:5px}.strip,.grid{grid-template-columns:1fr;gap:6px}h1 br{display:none}h1{font-size:36px}p{font-size:15px}}
+</style></head>
+<body id="top"><nav><b>小栖学习空间</b><div class="row"><a href="#tour">学习流程</a><a href="#build">建模手记</a><a href="#motion">角色动作</a><a href="#decor">空间装扮</a></div></nav>
+<main><header><section><small>交互作品　/　THREE.JS × BLENDER</small><h1>和小栖一起，<br>读完一篇英语。</h1>
+<p>从沙发走到书桌前，打开虚拟电脑里的四级学习台。做完第一题，试着去沙发休息一下，再回来看看你的答案。</p>
+<a class="btn primary" href="room.html">进入 3D 房间　↗</a><a class="btn" href="practice.html">直接试做四级</a>
+<aside>免登录 · 无需千问 · 仅当前标签页保留演示作答<br>3D 房间约 20 MB，建议电脑浏览器开启 WebGL 2。</aside></section>
+<a href="#tour"><img src="art/environment-sunset.png" alt="小栖坐在暖色书桌前，显示器上是四级学习台"></a></header>
+<article id="tour"><small>01　/　从房间到练习</small><h2>休息回来，接着答第 2 题</h2>
+<p>下面是原项目的实机录像。点击时间点跳转，或进入房间，按数字键 4 打开学习台。进入练习后房间暂停绘制，返回桌前时恢复。</p>
+<div class="split"><video id="tourvideo" preload="metadata" controls playsinline poster="flow/live/desk.jpg" src="flow/live/tour.mp4"></video><div class="steps" id="chapters"></div></div>
+<div class="strip" id="reading"></div>
+<a class="btn primary" href="room.html">亲自体验房间与学习台</a><a class="btn" href="flow/index.html">完整回放与其他题型 →</a>
+<aside>网页版使用仔细阅读演示题，支持作答、批注、休息续答、交卷和解析。选词填空、段落匹配及超时结算请看原版回放图。演示分析使用样例数据。</aside></article>
+<article id="build"><small>02　/　BLENDER 场景制作</small><h2>一间公寓，从白模到夜景</h2><p>先确定沙发、电竞椅和电脑的位置，再调材质与照明。机位要同时容下小栖的侧脸和显示器，靠近屏幕时还要让虚拟桌面过渡到完整的学习页。点击图片可放大。</p>
+<div id="apartment" class="grid"></div>
+<a href="prototype/camera-study.html" class="btn">拖动早期运镜原型 ↗</a><a href="prototype/windows-desktop.html" class="btn">查看虚拟桌面原型 ↗</a></article>
+<article id="motion"><small>03　/　角色与动作</small><h2>小栖的短绒、围巾与骨骼</h2><p>从无材质坐姿检查轮廓，再看毛发和纱线的最终渲染。绑定后检查待机与触摸姿势，打字时还要留意围巾和手臂之间的距离。</p>
+<div id="character" class="grid"></div>
+<div class="split"><video preload="none" controls playsinline poster="art/v02-rig-viewport-idle.png" src="art/v02-rig-xiaoqi-v02.mp4"></video><section><h3>角色动作预览</h3><p>左侧为骨骼绑定阶段的动作测试。进入实时房间后还可以拖动镜头，查看桌前与沙发的不同姿态。</p><a href="room.html" class="text">进入实时房间 ↗</a></section></div></article>
+<article id="decor"><small>04　/　成长系统开发实录</small><h2>把学习的纪念放上书桌</h2><p>开发版将学习奖励变成可摆放的物件。陶杯、薄荷和奖杯都能旋转和吸附，越界或重叠时会回到原位。这段为 Full 开发版录屏，网页版不连接商店和个人档案。</p>
+<video controls playsinline preload="none" poster="art/desk.png" src="art/editor.mp4"></video>
+<div class="grid" id="more"></div></article>
+</main><footer><span>小栖学习空间　·　网页体验版</span><a href="sounds/CREDITS.md">环境音署名</a><a href="https://github.com/t2dfy5nj76-sys/Xiaoqi-Preview">GitHub ↗</a><a href="#top">回到顶部 ↑</a></footer>
+<dialog id="viewer"><button>关闭 ×</button><img alt=""></dialog>
+<script>
+const $=id=>document.getElementById(id),v=$('tourvideo'),box=$('viewer');
+for(const [time,label] of [[0,'房间全景'],[9,'桌前打字'],[14,'打开四级学习台'],[18,'选答案、手写批注'],[20,'沙发休息与触摸'],[27,'恢复原来的作答'],[32,'交卷与复盘']]){
+ const b=document.createElement('button');b.innerHTML='<span>00:'+String(time).padStart(2,'0')+'</span>'+label;b.onclick=()=>{v.currentTime=time;v.play()};$('chapters').append(b)}
+function gallery(id,items){for(const [src,title] of items){const fig=document.createElement('figure');fig.innerHTML='<a href="'+src+'"><img loading="lazy" src="'+src+'" alt="'+title+'"></a><figcaption>'+title+'</figcaption>';fig.querySelector('a').onclick=e=>{e.preventDefault();box.querySelector('img').src=src;box.querySelector('img').alt=title;box.showModal()};$(id).append(fig)}}
+box.onclick=()=>box.close();
+gallery('reading',['lobby','answer','result'].map((s,i)=>['flow/live/'+s+'.jpg',['选择题组与难度','答题、批注与切题','成绩与逐题解析'][i]]));
+gallery('apartment',[['art/01_main.png','01　空间白模与家具比例'],['art/03_Main_Materials.png','02　主要材质与空间层次'],['art/03_Sofa_Closeup.png','03　沙发布料与近景细节'],['art/05_Gaming_Chair_Detail.png','04　电竞椅结构细节'],['art/04_After_Hours.png','05　夜间照明与室内氛围'],['art/skies.jpg','06　实时版六种环境、三组镜头']]);
+gallery('character',[['art/gray-hero.png','坐姿灰模'],['art/hero.png','短绒与针织围巾渲染'],['art/v02-rig-comparison-v01-v02.png','绑定前后的造型对照'],['art/comparison.jpg','游戏内围巾动作修复前后']]);
+gallery('more',[['art/shop.png','装扮商店与个人收藏'],['art/desk.png','书桌可摆放区域与旋转工具']]);
+</script></body></html>
