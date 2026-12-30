@@ -36,6 +36,6 @@
 - C [Noisekun 录音清单](https://github.com/mateusfg7/Noisekun/blob/7e2403ad3d90944d5ba92edd51c0e5d35c838f0b/README.md) 的 `.github/assets/sounds/`。
 - D [Noixer 录音清单](https://github.com/abetusk/noixer/blob/24919a4b33e3604516482832d983e2b1770ef402/README.md) 的 `assets/`。
 
-本项目用 [pack-sounds.cjs](../tools/pack-sounds.cjs) 截取片段、滤波、转单声道、调整响度、软限幅并编码为 Opus，存入同名 JS。播放时对连续音交叉淡化，对偶发音切片、变速并调整包络，按设置处理空间声像、淡出和混音。试听及演示为应用输出的节选。
+本项目用 pack-sounds.cjs 截取片段、滤波、转单声道、调整响度、软限幅并编码为 Opus，存入同名 JS。播放时对连续音交叉淡化，对偶发音切片、变速并调整包络，按设置处理空间声像、淡出和混音。试听及演示为应用输出的节选。
 
-写字、钟摆、风扇、空调、白噪音、粉红噪音、棕色噪音和助眠呼吸声由 [soundscape.js](../src/soundscape.js) 本地合成。
+写字、钟摆、风扇、空调、白噪音、粉红噪音、棕色噪音和助眠呼吸声由 soundscape.js 本地合成。
